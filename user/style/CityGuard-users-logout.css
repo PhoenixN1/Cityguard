@@ -1,0 +1,312 @@
+:root {
+    --pink: #F5426C;
+    --navy: #0A1620;
+    --bg: #050B11;
+    --white: #F5FAFC;
+    --muted: rgba(245, 250, 252, .5);
+    --faint: rgba(245, 250, 252, .28);
+    --line: rgba(255, 255, 255, .08);
+    --panel: rgba(255, 255, 255, .05);
+    --glow-pink: rgba(245, 66, 108, .45);
+    --ok: #33D69F;
+    --warn: #F5A623;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(120% 120% at 50% 0%, #0a1620 0%, var(--bg) 55%, #020405 100%);
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .03;
+    mix-blend-mode: overlay;
+    background-image:
+        radial-gradient(circle at 20% 30%, #fff .5px, transparent .5px),
+        radial-gradient(circle at 70% 80%, #fff .5px, transparent .5px);
+    background-size: 3px 3px, 4px 4px;
+}
+
+.logout-container {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(20px);
+    border-radius: 22px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+    padding: 3.4rem 2.6rem;
+    text-align: center;
+    max-width: 440px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-16px);
+    animation: slideIn .7s ease-out forwards;
+}
+
+.logout-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 2rem;
+    right: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo CityGuard animé : bouclier qui pulse avec un halo rose */
+.brand-mark {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 1.6rem;
+    border-radius: 24px;
+    background: rgba(245, 66, 108, .1);
+    border: 1px solid rgba(245, 66, 108, .35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.brand-mark::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 30px;
+    border: 1px solid rgba(245, 66, 108, .25);
+    animation: ringPulse 2.4s ease-out infinite;
+}
+
+@keyframes ringPulse {
+    0% {
+        transform: scale(.85);
+        opacity: .9;
+    }
+
+    80% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+}
+
+.brand-mark i {
+    font-size: 2.4rem;
+    color: var(--pink);
+    filter: drop-shadow(0 0 12px var(--glow-pink));
+    animation: shieldBreathe 2.4s ease-in-out infinite;
+    transition: all .4s ease;
+}
+
+@keyframes shieldBreathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.brand-mark.processing i {
+    animation: shieldSpinOut .9s ease-in forwards;
+}
+
+@keyframes shieldSpinOut {
+    to {
+        transform: rotate(340deg) scale(0);
+        opacity: 0;
+    }
+}
+
+.brand-mark.success {
+    background: rgba(51, 214, 159, .1);
+    border-color: rgba(51, 214, 159, .4);
+}
+
+.brand-mark.success::before {
+    border-color: rgba(51, 214, 159, .3);
+}
+
+.brand-mark.success i {
+    color: var(--ok);
+    filter: drop-shadow(0 0 12px rgba(51, 214, 159, .5));
+    animation: checkPop .5s cubic-bezier(.34, 1.56, .64, 1) forwards;
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: .16em;
+    font-size: .78rem;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 1.6rem;
+}
+
+.brand-name .accent {
+    color: var(--pink);
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin-bottom: .8rem;
+    transition: opacity .2s ease;
+}
+
+.logout-message {
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.6;
+    margin-bottom: 2.2rem;
+    transition: opacity .2s ease;
+}
+
+.logout-actions {
+    display: flex;
+    gap: .9rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .85rem 1.6rem;
+    border-radius: 50px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s ease;
+    text-decoration: none;
+    border: none;
+    min-width: 150px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--pink), #b02a4a);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -10px var(--glow-pink);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+    border-color: var(--pink);
+    color: var(--white);
+}
+
+.countdown {
+    margin-top: 1.8rem;
+    padding: .9rem 1.2rem;
+    background: rgba(51, 214, 159, .08);
+    border: 1px solid rgba(51, 214, 159, .3);
+    border-radius: 14px;
+    color: var(--ok);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.countdown.show {
+    display: flex;
+}
+
+.countdown .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .3;
+    }
+}
+
+.fade-out {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .logout-container {
+        padding: 2.4rem 1.6rem;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .logout-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
