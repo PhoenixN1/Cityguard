@@ -1,8 +1,8 @@
 <?php
-$host = "localhost";
-$dbname = "cityguard";
-$user = "root";
-$pass = "";
+$host = getenv("DB_HOST") ?: "localhost";
+$dbname = getenv("DB_NAME") ?: "cityguard";
+$user = getenv("DB_USER") ?: "root";
+$pass = getenv("DB_PASS") ?: "";
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $pass);

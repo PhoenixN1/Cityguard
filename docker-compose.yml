@@ -1,0 +1,55 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8080}:80"
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-cityguard}
+      DB_USER: ${DB_USER:-cityguard}
+      DB_PASS: ${DB_PASS:-cityguard}
+      DB_CHARSET: utf8mb4
+      SMTP_HOST: ${SMTP_HOST:-localhost}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_ENCRYPTION: ${SMTP_ENCRYPTION:-tls}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-noreply@localhost}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-CityGuard}
+      SMTP_SUPPORT_EMAIL: ${SMTP_SUPPORT_EMAIL:-support@localhost}
+      SITE_NAME: ${SITE_NAME:-CityGuard}
+      OTP_EXPIRATION_MINUTES: ${OTP_EXPIRATION_MINUTES:-10}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+      - cityguard-uploads:/var/www/html/user/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost/cityGuard.php >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-cityguard}
+      MARIADB_USER: ${DB_USER:-cityguard}
+      MARIADB_PASSWORD: ${DB_PASS:-cityguard}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-root}
+    volumes:
+      - cityguard-db:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  cityguard-db:
+  cityguard-uploads:

@@ -1,0 +1,7 @@
+.git
+.env
+cityguard-db
+**/.DS_Store
+docker-compose.yml
+Dockerfile
+.dockerignore

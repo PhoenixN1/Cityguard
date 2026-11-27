@@ -3,10 +3,10 @@
 
 session_start();
 
-$host = 'localhost';
-$dbname = 'cityguard';
-$dbuser = 'root';
-$dbpass = '';
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'cityguard';
+$dbuser = getenv('DB_USER') ?: 'root';
+$dbpass = getenv('DB_PASS') ?: '';
 
 try {
     $pdo = new PDO(

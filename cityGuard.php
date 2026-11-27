@@ -55,7 +55,7 @@
   <h1 class="headline">Deux accès, <span class="accent">une seule ville</span> à protéger</h1>
   <div class="grid">
     <div class="panel p-admin">
-      <a href="admin\CityGuard-admin-connexion.php">
+      <a href="admin/CityGuard-admin-connexion.php">
         <div class="eyebrow"><span class="eyebrow-dot"></span>Accès restreint</div>
         <h2><i class="fa-solid fa-user-tie"></i>Centre de contrôle</h2>
         <p>Gérez les rapports, supervisez les utilisateurs et suivez les statistiques de la ville en temps réel.</p>
@@ -63,7 +63,7 @@
       </a>
     </div>
     <div class="panel p-user">
-      <a href="user\CityGuard-login-users.php">
+      <a href="user/CityGuard-login-users.php">
         <div class="eyebrow"><span class="eyebrow-dot"></span>Espace citoyen</div>
         <h2><i class="fa-solid fa-users"></i>Signaler un incident</h2>
         <p>Soumettez un rapport, suivez son état d'avancement et consultez la carte des incidents près de chez vous.</p>
